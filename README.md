@@ -1,5 +1,7 @@
 # whitemodel-anime-pipeline
 
+**中文** · [English](README.en.md) · [한국어](README.ko.md)
+
 **用 3D 白模控制 AI 动画的节奏、机位和动作。**
 
 AI 视频模型很会画画，但不会导演：只给一张首帧或几张关键帧时，它自己决定人怎么走、什么时候停、镜头怎么动，结果常常节奏拖沓、动作接不上、背景中途变样。
@@ -13,8 +15,6 @@ AI 视频模型很会画画，但不会导演：只给一张首帧或几张关�
                                     ▲
              规则库：每次打回都沉淀成一条规则，下次自动检查
 ```
-
-[English summary below](#english-summary)
 
 ## 能做什么
 
@@ -35,7 +35,7 @@ AI 视频模型很会画画，但不会导演：只给一张首帧或几张关�
 需要 Python 3.10+、Blender 4.2+、ffmpeg。生成关键帧需要本地 ComfyUI；生成视频需要 RunningHub 账号（可选）。
 
 ```bash
-git clone https://github.com/<你>/whitemodel-anime-pipeline
+git clone https://github.com/zhouyuanboss/whitemodel-anime-pipeline
 cd whitemodel-anime-pipeline
 pip install -r requirements.txt
 cp .env.example .env                                  # 按需填写
@@ -73,10 +73,3 @@ python -m wap learn  --title ... --scope ... --reason ... --fix ... [--pattern �
 
 Apache License 2.0，见 [LICENSE](LICENSE)。
 
----
-
-## English summary
-
-**Use a 3D white-box (blockout) animation to direct AI video.** Video models draw well but direct poorly: given only keyframes they invent their own pacing, blocking and camera moves. This pipeline animates every shot as a simple Blender blockout, renders it as a per-frame depth control video (Fun ControlNet for MiniMax H3), pins a keyframe drawn from the same blockout frame at every cut, and checks everything locally before a paid submission. Every director note can be turned into a rule (`python -m wap learn`) that is checked automatically next time.
-
-Includes: blockout depth rendering with fused smooth mannequins, 17n+5 frame packaging, keyframe derivation that keeps backgrounds pixel-identical within a shot, single-submit safety with receipts, post-generation QA, and local finishing effects (colour matching, speed ramp, impact frames, lights-on). No model weights or LoRAs are distributed.
