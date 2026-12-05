@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+workflows/models.json
+packages/
+examples/*/out/
+examples/*/packages/
+*.mp4
+*.blend1
+receipt.json
+workflow_submitted.json

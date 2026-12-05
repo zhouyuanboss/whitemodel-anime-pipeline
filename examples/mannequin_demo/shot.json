@@ -1,0 +1,15 @@
+{
+  "name": "demo_punch",
+  "frames": 124,
+  "control": "out/depth",
+  "refs": ["out/preview/0001.jpg"],
+  "anchors": [
+    {"frame": 0, "image": "out/preview/0001.jpg"},
+    {"frame": 50, "image": "out/preview/0051.jpg"},
+    {"frame": 100, "image": "out/preview/0101.jpg"}
+  ],
+  "cuts": [50, 100],
+  "prompt_file": "prompt.txt",
+  "seed": 1,
+  "estimate_points": [41, 47]
+}

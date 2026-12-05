@@ -1,0 +1,20 @@
+subject_definitions:
+<Picture 1> supplies the two characters' appearance only.
+
+summary:
+[multi-shot video with keyframes] three shots with two hard cuts at 2.08s and 4.17s. In a corridor a man steps back, raises his fists, winds up a full-power punch, and the other man stops it with one open palm.
+
+camera_and_framing:
+All shots are locked-off.
+
+detailed_description:
+No one speaks.
+
+[0.00s - 2.08s] Shot 1. Wide side view. The man on the left takes half a step back and raises both fists. The man on the right stands completely still.
+
+[2.08s - 4.17s] Shot 2. Hard cut. Eye-level front close view of the man on the left. He slowly pulls his left fist back behind his shoulder, glaring at the viewer.
+
+[4.17s - 5.17s] Shot 3. Hard cut. Close side view. His left fist drives forward fast and lands on the other man's open upright palm.
+
+overall_soundscape:
+A low hum, a sharp breath, one heavy impact.

@@ -1,0 +1,13 @@
+{
+  "_说明": "复制本文件为 models.json，把右边改成你 ComfyUI / RunningHub 上的实际文件名。模型请自行从官方渠道下载，本仓库不分发任何权重。",
+  "h3_unet": "<MiniMax H3 视频模型>",
+  "h3_text_encoder": "<H3 文本编码器>",
+  "h3_video_vae": "<H3 视频 VAE>",
+  "h3_audio_vae": "<H3 音频 VAE>",
+  "h3_fun_controlnet": "<H3 Fun ControlNet Union>",
+  "h3_preview_vae": "<预览用 tiny VAE>",
+  "qwen_edit_unet": "<Qwen-Image 编辑模型>",
+  "qwen_edit_text_encoder": "<Qwen-Image 文本编码器>",
+  "qwen_edit_vae": "<Qwen-Image VAE>",
+  "qwen_edit_consistency_lora": "<可选：让编辑不偏移构图的 LoRA；不用就留空>"
+}

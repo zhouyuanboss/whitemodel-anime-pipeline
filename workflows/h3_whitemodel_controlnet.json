@@ -1,0 +1,372 @@
+{
+  "36": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "{{MODEL:h3_video_vae}}"
+    },
+    "_meta": {
+      "title": "VAELoader"
+    }
+  },
+  "37": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "{{MODEL:h3_audio_vae}}"
+    },
+    "_meta": {
+      "title": "VAELoader"
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "{{MODEL:h3_text_encoder}}",
+      "type": "minimax",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "CLIPLoader"
+    }
+  },
+  "192": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "weight_dtype": "default",
+      "unet_name": "{{MODEL:h3_unet}}"
+    },
+    "_meta": {
+      "title": "UNETLoader"
+    }
+  },
+  "331": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "192",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ModelAttentionBackend"
+    }
+  },
+  "333": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "shift_audio": 3.0,
+      "shift_video": 12.0,
+      "model": [
+        "331",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MiniMaxH3SigmaShift"
+    }
+  },
+  "901": {
+    "class_type": "ModelPatchLoader",
+    "inputs": {
+      "name": "{{MODEL:h3_fun_controlnet}}"
+    },
+    "_meta": {
+      "title": "ModelPatchLoader"
+    }
+  },
+  "902": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "__LOCAL_902__",
+      "force_rate": 24,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 209,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "force_size": "Disabled",
+      "format": "AnimateDiff"
+    },
+    "_meta": {
+      "title": "Control video (depth)"
+    }
+  },
+  "903": {
+    "class_type": "MiniMaxH3FunControlNetApply",
+    "inputs": {
+      "model": [
+        "333",
+        0
+      ],
+      "model_patch": [
+        "901",
+        0
+      ],
+      "vae": [
+        "36",
+        0
+      ],
+      "control_video": [
+        "902",
+        0
+      ],
+      "strength": 1.0,
+      "start_percent": 0.0,
+      "end_percent": 0.6
+    },
+    "_meta": {
+      "title": "Fun ControlNet"
+    }
+  },
+  "401": {
+    "class_type": "MiniMaxChunkFeedForward",
+    "inputs": {
+      "chunks": 2,
+      "model": [
+        "903",
+        0
+      ],
+      "seq_threshold": 4096
+    },
+    "_meta": {
+      "title": "MiniMaxChunkFeedForward"
+    }
+  },
+  "329": {
+    "class_type": "ModelPreviewOverrideKJ",
+    "inputs": {
+      "preview_frames": 1024,
+      "suppress_default_preview": true,
+      "jpeg_quality": 80,
+      "tiny_vae": "{{MODEL:h3_preview_vae}}",
+      "model": [
+        "401",
+        0
+      ],
+      "vae": [
+        "36",
+        0
+      ],
+      "preview_fps": 24,
+      "audio_vae": [
+        "37",
+        0
+      ],
+      "max_resolution": 1024
+    },
+    "_meta": {
+      "title": "ModelPreviewOverrideKJ"
+    }
+  },
+  "51": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__LOCAL_51__"
+    },
+    "_meta": {
+      "title": "Reference image 1"
+    }
+  },
+  "259": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 8.708333333333334
+    },
+    "_meta": {
+      "title": "Duration (s)"
+    }
+  },
+  "250": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "259",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ComfyMathExpression"
+    }
+  },
+  "263": {
+    "class_type": "Text",
+    "inputs": {
+      "text": ""
+    },
+    "_meta": {
+      "title": "Prompt"
+    }
+  },
+  "265": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "vae": [
+        "36",
+        0
+      ],
+      "audio_vae": [
+        "37",
+        0
+      ],
+      "prompt": [
+        "263",
+        0
+      ],
+      "width": 1344,
+      "height": 768,
+      "length": [
+        "250",
+        1
+      ],
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "51",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Reference to video"
+    }
+  },
+  "255": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "261": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "329",
+        0
+      ],
+      "steps": 12
+    },
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "920": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "329",
+        0
+      ],
+      "conditioning": [
+        "265",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "BasicGuider"
+    }
+  },
+  "921": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 0
+    },
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "922": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "921",
+        0
+      ],
+      "guider": [
+        "920",
+        0
+      ],
+      "sampler": [
+        "255",
+        0
+      ],
+      "sigmas": [
+        "261",
+        0
+      ],
+      "latent_image": [
+        "265",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "253": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "vae": [
+        "36",
+        0
+      ],
+      "samples": [
+        "922",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "254": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "vae": [
+        "37",
+        0
+      ],
+      "samples": [
+        "922",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecodeAudio"
+    }
+  },
+  "364": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "253",
+        0
+      ],
+      "audio": [
+        "254",
+        0
+      ],
+      "frame_rate": 24,
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 12,
+      "loop_count": 0,
+      "pingpong": false,
+      "save_output": true,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "no_preview": false,
+      "filename_prefix": "wap/h3"
+    },
+    "_meta": {
+      "title": "VHS_VideoCombine"
+    }
+  }
+}
